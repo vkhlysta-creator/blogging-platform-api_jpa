@@ -6,7 +6,7 @@ import java.util.List;
 
 
 public interface BlogRepository {
-    void save(BlogPost post);
+    BlogPost save(BlogPost post);
 
     BlogPost delete(Long id);
 
