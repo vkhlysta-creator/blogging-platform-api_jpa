@@ -39,4 +39,17 @@ public class Tag {
         this.tagName = tagName;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+
+        if (!(o instanceof Tag that)) return false;
+
+        return getTagId() != null && getTagId().equals(that.getTagId());
+    }
+
+    @Override
+    public int hashCode() {
+        return  33;
+    }
 }

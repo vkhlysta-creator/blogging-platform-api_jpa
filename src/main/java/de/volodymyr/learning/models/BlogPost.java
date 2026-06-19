@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 @Entity
@@ -115,4 +116,17 @@ public class BlogPost {
         }
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+
+        if (!(o instanceof BlogPost that)) return false;
+
+        return getPostId() != null && getPostId().equals(that.getPostId());
+    }
+
+    @Override
+    public int hashCode() {
+        return 31;
+    }
 }
