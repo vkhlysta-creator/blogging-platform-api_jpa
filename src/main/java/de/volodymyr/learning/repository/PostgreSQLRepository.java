@@ -6,7 +6,12 @@ import jakarta.persistence.*;
 import java.util.List;
 
 public class PostgreSQLRepository implements BlogRepository {
-    private static final EntityManagerFactory emf = Persistence.createEntityManagerFactory("repository-unit");
+    private final EntityManagerFactory emf;
+
+    public PostgreSQLRepository(EntityManagerFactory emf){
+        this.emf = emf;
+    }
+
 
     @Override
     public BlogPost save(BlogPost post) {
@@ -16,14 +21,7 @@ public class PostgreSQLRepository implements BlogRepository {
                 return null;
             }
             em.getTransaction().begin();
-            BlogPost result;
-            if (post.getPostId() == null) {
-                em.persist(post);
-                result = post;
-            }
-            else {
-                result = em.merge(post);
-            }
+            BlogPost result = em.merge(post);
             em.getTransaction().commit();
             return result;
         } catch (Exception e) {
@@ -38,7 +36,13 @@ public class PostgreSQLRepository implements BlogRepository {
     @Override
     public BlogPost find(Long id) {
         try (EntityManager em = emf.createEntityManager()) {
-            return em.find(BlogPost.class, id);
+            TypedQuery<BlogPost> queryCategory = em.createQuery("SELECT DISTINCT p FROM BlogPost p LEFT JOIN FETCH p.category LEFT JOIN FETCH p.tags  WHERE p.postId = :id", BlogPost.class);
+            queryCategory.setParameter("id", id);
+            try {
+                return queryCategory.getSingleResult();
+            }catch (NoResultException nre){
+                return null;
+            }
         }
     }
 
